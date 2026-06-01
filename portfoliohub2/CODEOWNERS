@@ -1,0 +1,16 @@
+# CODEOWNERS — Revisores obrigatórios por área
+
+# Dono padrão de todo o repositório
+* @Cadu39-espec
+
+# Páginas principais
+src/pages/ @Cadu39-espec
+
+# Estilos
+src/assets/css/ @Cadu39-espec
+
+# JavaScript
+src/assets/js/ @Cadu39-espec
+
+# CI/CD
+.github/ @Cadu39-espec

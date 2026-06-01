@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PortfolioHUB — Portfólio</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <a href="index.html" class="header-logo">Portfolio<span>HUB</span></a>
+    <nav class="header-nav">
+      <a href="dashboard.html" class="btn btn-outline">📊 Dashboard</a>
+      <a href="https://github.com" target="_blank" class="btn btn-primary">🔗 GitHub</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">✨ Powered by GitHub API + Gemini</div>
+    <h1>Seu <span>Portfólio</span><br/>em um só lugar</h1>
+    <p>Conecte sua conta do GitHub e exiba todos os seus projetos de forma profissional.</p>
+
+    <form id="search-form" class="hero-actions">
+      <input
+        id="search-input"
+        type="text"
+        placeholder="Digite seu usuário do GitHub..."
+        style="
+          padding: 0.6rem 1.2rem;
+          border-radius: 8px;
+          border: 1px solid var(--border);
+          background: var(--card);
+          color: var(--text);
+          font-family: var(--font-display);
+          font-size: 0.95rem;
+          width: 260px;
+          outline: none;
+        "
+      />
+      <button type="submit" class="btn btn-primary">🚀 Buscar Projetos</button>
+    </form>
+  </section>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-value" id="repo-count">—</div>
+      <div class="stat-label">Repositórios</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">🔒</div>
+      <div class="stat-label">2FA Ativo</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">🤖</div>
+      <div class="stat-label">Gemini IA</div>
+    </div>
+  </div>
+
+  <!-- Projects -->
+  <section class="section">
+    <h2 class="section-title">📁 Projetos</h2>
+    <div id="projects-grid" class="projects-grid">
+      <div class="loading">
+        <p style="color:var(--muted);font-family:var(--font-mono)">
+          Digite um usuário do GitHub acima para carregar os projetos.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    PortfolioHUB &nbsp;·&nbsp; Desenvolvido com apoio do Google Gemini ✨ &nbsp;·&nbsp;
+    <a href="https://github.com" target="_blank">GitHub</a>
+  </footer>
+
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

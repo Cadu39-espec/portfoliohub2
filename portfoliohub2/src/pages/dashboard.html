@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PortfolioHUB — Dashboard</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <a href="index.html" class="header-logo">Portfolio<span>HUB</span></a>
+    <nav class="header-nav">
+      <a href="index.html" class="btn btn-outline">🌐 Portfólio</a>
+      <a href="https://github.com" target="_blank" class="btn btn-primary">🔗 GitHub</a>
+    </nav>
+  </header>
+
+  <!-- Dashboard -->
+  <section class="section" style="padding-top:2.5rem">
+    <h1 class="section-title" style="font-size:1.8rem;margin-bottom:0.4rem">
+      📊 Dashboard
+    </h1>
+    <p style="color:var(--muted);margin-bottom:2rem;font-size:0.9rem">
+      Visão geral dos seus repositórios do GitHub.
+    </p>
+
+    <!-- Busca -->
+    <form id="search-form" style="display:flex;gap:0.8rem;margin-bottom:2rem;flex-wrap:wrap">
+      <input
+        id="search-input"
+        type="text"
+        placeholder="Usuário do GitHub..."
+        style="
+          padding: 0.55rem 1rem;
+          border-radius: 8px;
+          border: 1px solid var(--border);
+          background: var(--card);
+          color: var(--text);
+          font-family: var(--font-display);
+          font-size: 0.9rem;
+          width: 240px;
+          outline: none;
+        "
+      />
+      <button type="submit" class="btn btn-primary">Atualizar</button>
+    </form>
+
+    <!-- Stat Cards -->
+    <div class="dash-grid" id="dash-stats">
+      <div class="dash-card">
+        <div class="dash-card-label">Total de Repos</div>
+        <div class="dash-card-value" id="dash-total">—</div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-label">Repos Públicos</div>
+        <div class="dash-card-value" id="dash-public">—</div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-label">Total de Stars</div>
+        <div class="dash-card-value" id="dash-stars">—</div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-label">Total de Forks</div>
+        <div class="dash-card-value" id="dash-forks">—</div>
+      </div>
+    </div>
+
+    <!-- Lista de repos -->
+    <h2 class="section-title">📁 Repositórios</h2>
+    <div id="projects-grid" class="projects-grid">
+      <div class="loading">
+        <p style="color:var(--muted);font-family:var(--font-mono)">
+          Digite um usuário para carregar o dashboard.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    PortfolioHUB &nbsp;·&nbsp; Dashboard &nbsp;·&nbsp;
+    <a href="index.html">← Voltar ao portfólio</a>
+  </footer>
+
+  <script src="../assets/js/app.js"></script>
+  <script>
+    // Atualiza os cards de estatísticas após carregar repos
+    const _origLoad = loadProjects;
+    async function loadProjects(username) {
+      await _origLoad(username);
+      updateDashStats(username);
+    }
+
+    async function updateDashStats(username) {
+      try {
+        const token = localStorage.getItem('gh_token') || '';
+        const headers = { 'Accept': 'application/vnd.github+json' };
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+        const res = await fetch(`https://api.github.com/users/${username}/repos?per_page=100`, { headers });
+        const repos = await res.json();
+
+        const total = repos.length;
+        const pub = repos.filter(r => !r.private).length;
+        const stars = repos.reduce((s, r) => s + r.stargazers_count, 0);
+        const forks = repos.reduce((s, r) => s + r.forks_count, 0);
+
+        document.getElementById('dash-total').textContent = total;
+        document.getElementById('dash-public').textContent = pub;
+        document.getElementById('dash-stars').textContent = stars;
+        document.getElementById('dash-forks').textContent = forks;
+      } catch {}
+    }
+  </script>
+</body>
+</html>
